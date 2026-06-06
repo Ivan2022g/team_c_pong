@@ -30,225 +30,103 @@
 #define PLAYER_1_WIN_MSG "Player 1 wins!\n"
 #define PLAYER_2_WIN_MSG "Player 2 wins!\n"
 
-void ClearScreen(void) {
-    printf("\033[2J\033[H");
-    fflush(stdout);
-}
+/*
+ * Очищает экран
+ */
+void ClearScreen(void);
 
 /*
- * Возвращает стартовую координату ракетки.
+ * Возвращает стартовую координату ракетки
  */
-int InitRacketY(void) {
-    return HEIGHT / 2;
-}
+int InitRacketY(void);
 
 /*
- * Перемещает левую ракетку вверх или вниз.
- * Возвращает новую координату центра ракетки.
+ * Перемещает левую ракетку вверх или вниз
+ * Возвращает новую координату центра ракетки
  */
-int MoveLeftRacket(int racket_y, char action) {
-    if (action == LR_UP_BTN_1 || action == LR_UP_BTN_2) {
-        if (racket_y - 1 > 1) {
-            racket_y--;
-        }
-    }
-
-    if (action == LR_DOWN_BTN_1 || action == LR_DOWN_BTN_2) {
-        if (racket_y + 1 < HEIGHT - 2) {
-            racket_y++;
-        }
-    }
-
-    return racket_y;
-}
+int MoveLeftRacket(int racket_y, char action);
 
 /*
- * Перемещает правую ракетку вверх или вниз.
- * Возвращает новую координату центра ракетки.
+ * Перемещает правую ракетку вверх или вниз
+ * Возвращает новую координату центра ракетки
  */
-int MoveRightRacket(int racket_y, char action) {
-    if (action == RR_UP_BTN_1 || action == RR_UP_BTN_2) {
-        if (racket_y - 1 > 1) {
-            racket_y--;
-        }
-    }
-
-    if (action == RR_DOWN_BTN_1 || action == RR_DOWN_BTN_2) {
-        if (racket_y + 1 < HEIGHT - 2) {
-            racket_y++;
-        }
-    }
-
-    return racket_y;
-}
+int MoveRightRacket(int racket_y, char action);
 
 /*
- * Вычисляет новую координату мяча по оси X.
- * Возвращает новое значение X.
+ * Вычисляет новую координату мяча по оси X
+ * Возвращает новое значение X
  */
-int NextBallX(int ball_x, int dx) {
-    return ball_x + dx;
-}
+int NextBallX(int ball_x, int dx);
 
 /*
- * Вычисляет новую координату мяча по оси Y.
- * Возвращает новое значение Y.
+ * Вычисляет новую координату мяча по оси Y
+ * Возвращает новое значение Y
  */
-int NextBallY(int ball_y, int dy) {
-    return ball_y + dy;
-}
+int NextBallY(int ball_y, int dy);
 
 /*
- * Проверяет столкновение мяча с верхней или нижней стенкой.
- * Возвращает новое направление по оси Y.
+ * Проверяет столкновение мяча с верхней или нижней стенкой
+ * Возвращает новое направление по оси Y
  */
-int BounceVertical(int ball_y, int dy) {
-    if (ball_y <= 1 || ball_y >= HEIGHT - 2) {
-        dy = -dy;
-    }
-
-    return dy;
-}
+int BounceVertical(int ball_y, int dy);
 
 /*
- * Проверяет столкновение мяча с левой ракеткой.
- * Возвращает новое направление по оси X.
+ * Проверяет столкновение мяча с левой ракеткой
+ * Возвращает новое направление по оси X
  */
-int BounceLeftRacket(int ball_x, int ball_y, int left_racket_y, int dx) {
-    if (ball_x == LEFT_RACKET_X + 1 &&
-        ball_y >= left_racket_y - 1 &&
-        ball_y <= left_racket_y + 1) {
-        dx = -dx;
-    }
-
-    return dx;
-}
+int BounceLeftRacket(int ball_x, int ball_y, int left_racket_y, int dx);
 
 /*
- * Проверяет столкновение мяча с правой ракеткой.
- * Возвращает новое направление по оси X.
+ * Проверяет столкновение мяча с правой ракеткой
+ * Возвращает новое направление по оси X
  */
-int BounceRightRacket(int ball_x, int ball_y, int right_racket_y, int dx) {
-    if (ball_x == RIGHT_RACKET_X - 1 &&
-        ball_y >= right_racket_y - 1 &&
-        ball_y <= right_racket_y + 1) {
-        dx = -dx;
-    }
-
-    return dx;
-}
+int BounceRightRacket(int ball_x, int ball_y, int right_racket_y, int dx);
 
 /*
- * Проверяет выход мяча за левую границу поля.
- * Возвращает 1 если забит гол, иначе 0.
+ * Проверяет выход мяча за левую границу поля
+ * Возвращает 1, если забит гол, иначе 0
  */
-int IsGoalLeft(int ball_x) {
-    return ball_x <= 0;
-}
+int IsGoalLeft(int ball_x);
 
 /*
- * Проверяет выход мяча за правую границу поля.
- * Возвращает 1 если забит гол, иначе 0.
+ * Проверяет выход мяча за правую границу поля
+ * Возвращает 1 если забит гол, иначе 0
  */
-int IsGoalRight(int ball_x) {
-    return ball_x >= WIDTH - 1;
-}
+int IsGoalRight(int ball_x);
 
 /*
- * Возвращает стартовую координату X мяча.
+ * Возвращает стартовую координату X мяча
  */
-int ResetBallX(void) {
-    return WIDTH / 2;
-}
+int ResetBallX(void);
 
 /*
- * Возвращает стартовую координату Y мяча.
+ * Возвращает стартовую координату Y мяча
  */
-int ResetBallY(void) {
-    return HEIGHT / 2;
-}
+int ResetBallY(void);
 
 /*
- * Проверяет окончание игры.
- * Возвращает 1 если один из игроков набрал WIN_SCORE.
+ * Проверяет окончание игры
+ * Возвращает 1, если один из игроков набрал WIN_SCORE
  */
-int HasWinner(int left_score, int right_score) {
-    return left_score >= WIN_SCORE ||
-           right_score >= WIN_SCORE;
-}
+int HasWinner(int left_score, int right_score);
 
 /*
- * Определяет символ для текущей клетки поля.
- * Возвращает символ для вывода.
+ * Определяет символ для текущей клетки поля
+ * Возвращает символ для вывода
  */
-char GetCellSymbol(int x, int y,
-                   int ball_x, int ball_y,
-                   int left_racket_y,
-                   int right_racket_y) {
-    if (x == ball_x && y == ball_y) {
-        return BALL_SYMBOL;
-    }
-
-    if (x == LEFT_RACKET_X &&
-        y >= left_racket_y - 1 &&
-        y <= left_racket_y + 1) {
-        return RACKET_SYMBOL;
-        }
-
-    if (x == RIGHT_RACKET_X &&
-        y >= right_racket_y - 1 &&
-        y <= right_racket_y + 1) {
-        return RACKET_SYMBOL;
-        }
-
-    if (y == 0 || y == HEIGHT - 1) {
-        return WALL_HORIZONTAL_SYMBOL;
-    }
-
-    if (x == 0 || x == WIDTH - 1) {
-        return WALL_VERTICAL_SYMBOL;
-    }
-
-    return EMPTY_SYMBOL;
-}
+char GetCellSymbol(int x, int y, int ball_x, int ball_y, int left_racket_y, int right_racket_y);
 
 /*
- * Выводит игровое поле и текущий счет.
- * Ничего не возвращает.
+ * Выводит игровое поле и текущий счет
  */
-void DrawField(int ball_x, int ball_y,
-               int left_racket_y,
-               int right_racket_y,
-               int left_score,
-               int right_score) {
-    printf("%c", NEW_LINE);
-    printf("Score: %d : %d\n", left_score, right_score);
-
-    for (int y = 0; y < HEIGHT; y++) {
-        for (int x = 0; x < WIDTH; x++) {
-            putchar(
-                GetCellSymbol(
-                    x,
-                    y,
-                    ball_x,
-                    ball_y,
-                    left_racket_y,
-                    right_racket_y));
-        }
-
-        putchar(NEW_LINE);
-    }
-}
+void DrawField(int ball_x, int ball_y, int left_racket_y, int right_racket_y, int left_score,
+               int right_score);
 
 /*
- * Считывает действие игрока.
- * Возвращает введенный символ.
+ * Считывает действие игрока
+ * Возвращает введенный символ
  */
-char ReadAction(void) {
-    char action;
-    scanf(" %c", &action);
-    return action;
-}
+char ReadAction(void);
 
 int main(void) {
     int left_racket_y = InitRacketY();
@@ -265,34 +143,16 @@ int main(void) {
 
     while (!HasWinner(left_score, right_score)) {
         ClearScreen();
-        DrawField(
-            ball_x,
-            ball_y,
-            left_racket_y,
-            right_racket_y,
-            left_score,
-            right_score);
+
+        DrawField(ball_x, ball_y, left_racket_y, right_racket_y, left_score, right_score);
 
         char action = ReadAction();
 
-        left_racket_y =
-                MoveLeftRacket(left_racket_y, action);
+        left_racket_y = MoveLeftRacket(left_racket_y, action);
+        right_racket_y = MoveRightRacket(right_racket_y, action);
 
-        right_racket_y =
-                MoveRightRacket(right_racket_y, action);
-
-        dx = BounceLeftRacket(
-            ball_x,
-            ball_y,
-            left_racket_y,
-            dx);
-
-        dx = BounceRightRacket(
-            ball_x,
-            ball_y,
-            right_racket_y,
-            dx);
-
+        dx = BounceLeftRacket(ball_x, ball_y, left_racket_y, dx);
+        dx = BounceRightRacket(ball_x, ball_y, right_racket_y, dx);
         dy = BounceVertical(ball_y, dy);
 
         ball_x = NextBallX(ball_x, dx);
@@ -300,20 +160,16 @@ int main(void) {
 
         if (IsGoalLeft(ball_x)) {
             right_score++;
-
             ball_x = ResetBallX();
             ball_y = ResetBallY();
-
             dx = 1;
             dy = 1;
         }
 
         if (IsGoalRight(ball_x)) {
             left_score++;
-
             ball_x = ResetBallX();
             ball_y = ResetBallY();
-
             dx = -1;
             dy = 1;
         }
@@ -326,4 +182,127 @@ int main(void) {
     }
 
     return 0;
+}
+
+// ====================== РЕАЛИЗАЦИИ ФУНКЦИЙ ======================
+
+void ClearScreen(void) {
+    printf("\033[2J\033[H");
+    fflush(stdout);
+}
+
+int InitRacketY(void) { return HEIGHT / 2; }
+
+int MoveLeftRacket(int racket_y, char action) {
+    if (action == LR_UP_BTN_1 || action == LR_UP_BTN_2) {
+        if (racket_y - 1 > 1) {
+            racket_y--;
+        }
+    }
+
+    if (action == LR_DOWN_BTN_1 || action == LR_DOWN_BTN_2) {
+        if (racket_y + 1 < HEIGHT - 2) {
+            racket_y++;
+        }
+    }
+
+    return racket_y;
+}
+
+int MoveRightRacket(int racket_y, char action) {
+    if (action == RR_UP_BTN_1 || action == RR_UP_BTN_2) {
+        if (racket_y - 1 > 1) {
+            racket_y--;
+        }
+    }
+
+    if (action == RR_DOWN_BTN_1 || action == RR_DOWN_BTN_2) {
+        if (racket_y + 1 < HEIGHT - 2) {
+            racket_y++;
+        }
+    }
+
+    return racket_y;
+}
+
+int NextBallX(int ball_x, int dx) { return ball_x + dx; }
+
+int NextBallY(int ball_y, int dy) { return ball_y + dy; }
+
+int BounceVertical(int ball_y, int dy) {
+    if (ball_y <= 1 || ball_y >= HEIGHT - 2) {
+        dy = -dy;
+    }
+    return dy;
+}
+
+int BounceLeftRacket(int ball_x, int ball_y, int left_racket_y, int dx) {
+    if (ball_x == LEFT_RACKET_X + 1 && ball_y >= left_racket_y - 1 && ball_y <= left_racket_y + 1) {
+        dx = -dx;
+    }
+    return dx;
+}
+
+int BounceRightRacket(int ball_x, int ball_y, int right_racket_y, int dx) {
+    if (ball_x == RIGHT_RACKET_X - 1 && ball_y >= right_racket_y - 1 && ball_y <= right_racket_y + 1) {
+        dx = -dx;
+    }
+    return dx;
+}
+
+int IsGoalLeft(int ball_x) { return ball_x <= 0; }
+
+int IsGoalRight(int ball_x) { return ball_x >= WIDTH - 1; }
+
+int ResetBallX(void) { return WIDTH / 2; }
+
+int ResetBallY(void) { return HEIGHT / 2; }
+
+int HasWinner(int left_score, int right_score) { return left_score >= WIN_SCORE || right_score >= WIN_SCORE; }
+
+char GetCellSymbol(int x, int y, int ball_x, int ball_y, int left_racket_y, int right_racket_y) {
+    if (x == ball_x && y == ball_y) {
+        return BALL_SYMBOL;
+    }
+
+    if (x == LEFT_RACKET_X && y >= left_racket_y - 1 && y <= left_racket_y + 1) {
+        return RACKET_SYMBOL;
+    }
+
+    if (x == RIGHT_RACKET_X && y >= right_racket_y - 1 && y <= right_racket_y + 1) {
+        return RACKET_SYMBOL;
+    }
+
+    if (y == 0 || y == HEIGHT - 1) {
+        return WALL_HORIZONTAL_SYMBOL;
+    }
+
+    if (x == 0 || x == WIDTH - 1) {
+        return WALL_VERTICAL_SYMBOL;
+    }
+
+    if (x == ((WIDTH - 2) / 2)) {
+        return WALL_VERTICAL_SYMBOL;
+    }
+
+    return EMPTY_SYMBOL;
+}
+
+void DrawField(int ball_x, int ball_y, int left_racket_y, int right_racket_y, int left_score,
+               int right_score) {
+    printf("%c", NEW_LINE);
+    printf("Score: %d : %d\n", left_score, right_score);
+
+    for (int y = 0; y < HEIGHT; y++) {
+        for (int x = 0; x < WIDTH; x++) {
+            putchar(GetCellSymbol(x, y, ball_x, ball_y, left_racket_y, right_racket_y));
+        }
+        putchar(NEW_LINE);
+    }
+}
+
+char ReadAction(void) {
+    char action;
+    scanf(" %c", &action);
+    return action;
 }
